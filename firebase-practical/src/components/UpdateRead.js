@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import app from '../firebaseConfig';
 import { getDatabase, ref, get } from "firebase/database";
+import { useNavigate } from 'react-router-dom';
 
 function UpdateRead() {
+    const navigate = useNavigate();
 
     let [carArray, setCarArray] = useState([]);
 
@@ -27,6 +29,7 @@ function UpdateRead() {
 
     return (
         <div>
+            <h1>Update and Read</h1>
             <button onClick={fetchData}>Display Data</button>
             <ul>
                 {carArray.map((item, index) => (
@@ -34,6 +37,9 @@ function UpdateRead() {
                 ))
                 }
             </ul>
+            <button className='button1' onClick={() => { navigate('/') }}>Go to Home</button>
+            <br />
+            <button className='button1' onClick={() => { navigate('/Read') }}>Go to Read</button>
         </div>
     )
 }
