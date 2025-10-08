@@ -33,7 +33,10 @@ function UpdateRead() {
             <button onClick={fetchData}>Display Data</button>
             <ul>
                 {carArray.map((item, index) => (
-                    <li key={index}>{item.carName} - {item.carModel} : {item.carId}</li>
+                    <li 
+                    key={index}>{item.carName} - {item.carModel} : {item.carId}
+                    <button className='button1' onClick={ () => navigate(`/UpdateWrite/${item.carId}`)}>Update</button>
+                    </li>
                 ))
                 }
             </ul>
